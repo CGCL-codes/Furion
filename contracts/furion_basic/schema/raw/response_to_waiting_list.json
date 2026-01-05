@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WaitingListResp",
+  "type": "object",
+  "required": [
+    "waiting_tx_list"
+  ],
+  "properties": {
+    "waiting_tx_list": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": [
+          {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0.0
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/FcrossTx"
+            }
+          }
+        ],
+        "maxItems": 2,
+        "minItems": 2
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "FcrossTx": {
+      "type": "object",
+      "required": [
+        "operation",
+        "tx_id",
+        "updating_state"
+      ],
+      "properties": {
+        "operation": {
+          "$ref": "#/definitions/Operation"
+        },
+        "tx_id": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "updating_state": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "Operation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "credit_balance"
+          ],
+          "properties": {
+            "credit_balance": {
+              "type": "object",
+              "required": [
+                "amount"
+              ],
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "debit_balance"
+          ],
+          "properties": {
+            "debit_balance": {
+              "type": "object",
+              "required": [
+                "amount"
+              ],
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "intentional_failure"
+          ],
+          "properties": {
+            "intentional_failure": {
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

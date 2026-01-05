@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ExecuteMsg",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "execute_txs"
+      ],
+      "properties": {
+        "execute_txs": {
+          "type": "object",
+          "required": [
+            "fcross_txs"
+          ],
+          "properties": {
+            "fcross_txs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/FcrossTx"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "finalize_tx"
+      ],
+      "properties": {
+        "finalize_tx": {
+          "type": "object",
+          "required": [
+            "instruction"
+          ],
+          "properties": {
+            "instruction": {
+              "$ref": "#/definitions/Instruction"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "definitions": {
+    "FcrossTx": {
+      "type": "object",
+      "required": [
+        "operation",
+        "tx_id",
+        "updating_state"
+      ],
+      "properties": {
+        "operation": {
+          "$ref": "#/definitions/Operation"
+        },
+        "tx_id": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "updating_state": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "Instruction": {
+      "type": "object",
+      "required": [
+        "commitment",
+        "tx_id"
+      ],
+      "properties": {
+        "commitment": {
+          "type": "boolean"
+        },
+        "tx_id": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "Operation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "credit_balance"
+          ],
+          "properties": {
+            "credit_balance": {
+              "type": "object",
+              "required": [
+                "amount"
+              ],
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "debit_balance"
+          ],
+          "properties": {
+            "debit_balance": {
+              "type": "object",
+              "required": [
+                "amount"
+              ],
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "intentional_failure"
+          ],
+          "properties": {
+            "intentional_failure": {
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
